@@ -1,0 +1,94 @@
+:root{
+--bg: #0f172a; /* slate-900 */
+--card: #ffffff;
+--muted: #64748b; /* slate-500 */
+--accent: #111827; /* gray-900 */
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,Helvetica,sans-serif;background:#f1f5f9;color:#0f172a}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 16px;z-index:10}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1024px){.grid{grid-template-columns:2fr 1fr}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card .head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0}
+.btn{background:#0f172a;color:#fff;border:none;border-radius:999px;padding:8px 14px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.badge{display:inline-flex;gap:6px;padding:2px 8px;border-radius:999px;font-size:12px;align-items:center}
+.badge.bajo{background:#d1fae5;color:#065f46}
+.badge.medio{background:#fef3c7;color:#92400e}
+.badge.alto{background:#fee2e2;color:#991b1b}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 16px;border-top:1px solid #e2e8f0}
+.feed-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12px}
+
+
+.leaflet-container {
+  z-index: 0 !important;
+}
+
+#map { height: 65vh; min-height: 420px; }
+
+#map { height: 65vh; min-height: 420px; }
+
+
+#reportModalBody img,
+#reportModalBody video{max-width:100%;height:auto;display:block;border-radius:8px;margin-bottom:8px;}
+
+#reportModal {
+  z-index: 3000 !important; /* siempre encima del mapa y del otro modal */
+}
+
+/* base común para ambos modales */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none;             /* oculto por defecto */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.45); /* backdrop */
+  z-index: 9999
+}
+.modal .box{
+  width: min(92vw, 720px);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+/* imágenes y videos responsivos dentro del modal de ver */
+
+
+
+.input, select, textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:8px 10px}
+.label{font-size:12px;color:#475569}
+.preview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.preview img{width:100%;height:64px;object-fit:cover;border-radius:8px}
+.small{font-size:12px;color:#64748b}
+
+/* La tarjeta de reportes: misma altura que el mapa y layout en columna */
+aside.card{
+  height: 65vh;                 /* coincide con #map */
+  display: flex;
+  flex-direction: column;
+}
+
+/* El encabezado ocupa su tamaño natural */
+aside.card .head{
+  flex: 0 0 auto;
+}
+
+/* La lista ocupa el resto y hace scroll vertical */
+#feed{
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* scroll suave en móviles */
+}
+
+/* opcional: un alto mínimo para que no “salte” en pantallas pequeñas */
+@media (max-width: 1024px){
+  aside.card{ height: 50vh; }
+}
